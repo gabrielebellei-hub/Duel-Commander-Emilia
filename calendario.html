@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendario — Lega Duel Emilia</title>
+<meta name="description" content="Calendario ufficiale stagione 2026 della Lega Duel Emilia — tutte le date di lega e qualifier.">
+<link rel="stylesheet" href="assets/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4A843;
+    --bg: #0A0C10;
+    --bg2: #12161D;
+    --bg3: #1A1F29;
+    --border: rgba(255,255,255,0.07);
+    --text: #F0F2F5;
+    --muted: #6B7280;
+    --green: #10B981;
+    --green-dim: rgba(16,185,129,0.12);
+    --red: #EF4444;
+    --red-dim: rgba(239,68,68,0.12);
+    --blue: #3B82F6;
+    --blue-dim: rgba(59,130,246,0.1);
+    --amber: #F59E0B;
+    --amber-dim: rgba(245,158,11,0.1);
+    --star: #A78BFA;
+    --star-dim: rgba(167,139,250,0.1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { overflow-x: hidden; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 15% -5%, rgba(59,130,246,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 85% 105%, rgba(212,168,67,0.05) 0%, transparent 55%);
+    pointer-events: none; z-index: 0;
+  }
+  .wrapper { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; overflow-x: hidden; }
+  .hero { text-align: center; margin-bottom: 2.5rem; }
+  .league-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.15em;
+    color: var(--gold); text-transform: uppercase;
+    border: 1px solid rgba(212,168,67,0.3);
+    padding: 5px 14px; border-radius: 20px;
+    background: rgba(212,168,67,0.06); margin-bottom: 1rem;
+  }
+  .league-tag::before { content: '⚡'; font-size: 10px; }
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 8vw, 66px);
+    letter-spacing: 0.04em; line-height: 1;
+    color: var(--text); margin-bottom: 0.4rem;
+  }
+  h1 span { color: var(--gold); }
+  .subtitle { font-size: 13px; color: var(--muted); }
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    justify-content: center; margin-bottom: 2.5rem;
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 12px; color: var(--muted);
+    background: var(--bg2); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 20px;
+  }
+  .legend-icon { font-size: 14px; line-height: 1; }
+  .month-block { margin-bottom: 2rem; }
+  .month-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px; letter-spacing: 0.18em;
+    color: var(--muted); text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .month-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .cal-table {
+    width: 100%;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  .cal-table thead th {
+    padding: 11px 16px;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    background: var(--bg3); text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .cal-table thead th:not(:first-child) { text-align: center; }
+  .cal-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.12s;
+  }
+  .cal-table tbody tr:last-child { border-bottom: none; }
+  .cal-table tbody tr:hover { background: rgba(255,255,255,0.025); }
+  .cal-table td { padding: 13px 16px; vertical-align: middle; }
+  .cal-table td:not(:first-child) { text-align: center; }
+  .date-wrap { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .date-box {
+    min-width: 48px; text-align: center; flex-shrink: 0;
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 10px; padding: 6px 8px;
+  }
+  .date-day { font-family: 'Bebas Neue', sans-serif; font-size: 22px; line-height: 1; color: var(--text); }
+  .date-dow { font-size: 9px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 1px; }
+  .event-info { min-width: 0; }
+  .event-name { font-size: 14px; font-weight: 600; color: var(--text); overflow-wrap: break-word; }
+  .event-loc {
+    font-size: 11px; color: var(--muted); margin-top: 2px;
+    display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+  }
+  .loc-dot { width: 5px; height: 5px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .check { font-size: 18px; line-height: 1; }
+  .yes { color: var(--green); }
+  .no  { color: var(--red); opacity: 0.5; }
+  .row-special { background: rgba(212,168,67,0.04) !important; }
+  .row-special td:first-child .date-box { border-color: rgba(212,168,67,0.3); }
+  .loc-jrb    { background: #3B82F6; }
+  .loc-arcana { background: #A78BFA; }
+  .loc-zizzi  { background: #F97316; }
+  .loc-extra  { background: #6B7280; }
+  .row-extra  { background: rgba(107,114,128,0.05) !important; }
+  .row-extra .event-name { color: var(--muted); font-weight: 500; }
+  .extra-tag {
+    font-size: 9px; color: var(--muted); border: 1px solid var(--border);
+    padding: 1px 6px; border-radius: 8px; margin-left: 6px;
+    text-transform: uppercase; letter-spacing: 0.05em; vertical-align: middle;
+    display: inline-block;
+  }
+  .na { color: var(--muted); opacity: 0.4; font-size: 14px; }
+  .footer { text-align: center; margin-top: 2rem; font-size: 11px; color: var(--muted); }
+
+  /* — RESPONSIVE — */
+  @media (max-width: 560px) {
+    .wrapper { padding: 1.5rem 0.9rem 3rem; }
+    .cal-table thead th:nth-child(2),
+    .cal-table thead th:nth-child(3) { font-size: 9px; padding: 11px 6px; }
+    .cal-table td:nth-child(2),
+    .cal-table td:nth-child(3) { padding: 13px 6px; }
+    .cal-table th:first-child, .cal-table td:first-child { width: auto; }
+    .cal-table th:nth-child(2), .cal-table td:nth-child(2),
+    .cal-table th:nth-child(3), .cal-table td:nth-child(3) { width: 58px; }
+    .date-box { min-width: 38px; padding: 4px 5px; }
+    .date-day { font-size: 16px; }
+    .event-name { font-size: 12.5px; }
+    .event-loc { font-size: 9.5px; }
+    .extra-tag { font-size: 8px; padding: 1px 4px; margin-left: 3px; }
+    h1 { font-size: 34px; }
+    .legend-item { font-size: 10.5px; padding: 5px 9px; }
+  }
+  @media (max-width: 380px) {
+    .cal-table td:first-child, .cal-table th:first-child { padding-left: 8px; padding-right: 4px; }
+    .date-wrap { gap: 7px; }
+    .event-name { font-size: 11.5px; }
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html">
+      <span>Lega Duel Emilia</span>
+    </a>
+    <button class="nav-toggle" aria-label="Menu">&#9776;</button>
+    <nav class="main-nav">
+      <div class="nav-item">
+        <a class="nav-link" href="index.html">Lega Autunnale 2026</a>
+      </div>
+      <div class="nav-item">
+        <a class="nav-link active" href="calendario.html">Calendario</a>
+      </div>
+      <div class="nav-item">
+        <a class="nav-link" href="archivio/index.html">Archivio <span class="chev">&#9662;</span></a>
+        <div class="dropdown">
+          <div class="dd-label">Stagioni concluse</div>
+          <a href="archivio/spring-2026.html">Lega Spring 2026</a>
+          <hr>
+          <div class="dd-label">Qualifier passati</div>
+          <a href="archivio/qualifier-rubiera.html">Qualifier Rubiera</a>
+          <a href="archivio/qualifier-zizzi.html">Zizzi Qualifier</a>
+          <a href="archivio/qualifier-arcana.html">Arcana Qualifier</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a class="nav-link" href="dove-giochiamo.html">Dove Giochiamo?</a>
+      </div>
+      <div class="nav-item">
+        <a class="nav-link" href="magliette.html">Accessori <span class="chev">&#9662;</span></a>
+        <div class="dropdown">
+          <a href="magliette.html">Magliette</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a class="nav-link" href="info-contatti.html">Info e Contatti</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="wrapper">
+  <div class="hero">
+    <div class="league-tag">Calendario Ufficiale</div>
+    <h1>LEGA DUEL <span>2026</span></h1>
+    <p class="subtitle">Tutte le date della stagione</p>
+  </div>
+  <div class="legend">
+    <div class="legend-item"><span class="legend-icon">⚔️</span> Tappa di Lega</div>
+    <div class="legend-item"><span class="legend-icon">🔥</span> Qualifier</div>
+    <div class="legend-item"><span class="legend-icon">⭐</span> Road to National</div>
+    <div class="legend-item"><span class="legend-icon">🏆</span> Top 8 Finale</div>
+    <div class="legend-item"><span class="check yes">✔</span> Conta per classifica</div>
+    <div class="legend-item"><span class="check no">✘</span> Non conta</div>
+    <div class="legend-item"><span class="legend-icon">🆒</span> Evento esterno</div>
+  </div>
+  <!-- MAGGIO -->
+  <div class="month-block">
+    <div class="month-title">Maggio</div>
+    <table class="cal-table">
+      <thead>
+        <tr>
+          <th style="width:70%">Evento</th>
+          <th>Lega ⚔️</th>
+          <th>Qualifier 🔥</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="row-special">
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">6</div><div class="date-dow">Mer</div></div>
+              <div class="event-info">
+                <div class="event-name">JRB</div>
+                <div class="event-loc"><span class="loc-dot loc-jrb"></span>JRB Store - Carpi</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="check yes">✔</span></td>
+          <td><span class="check yes">✔</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">11</div><div class="date-dow">Lun</div></div>
+              <div class="event-info">
+                <div class="event-name">ARCANA</div>
+                <div class="event-loc"><span class="loc-dot loc-arcana"></span>Ass. Ludica Herberia Arcana - Rubiera</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="check yes">✔</span></td>
+          <td><span class="check no">✘</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">23</div><div class="date-dow">Sab</div></div>
+              <div class="event-info">
+                <div class="event-name">JRB</div>
+                <div class="event-loc"><span class="loc-dot loc-jrb"></span>JRB Store - Carpi</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="check no">✘</span></td>
+          <td><span class="check yes">✔</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">27</div><div class="date-dow">Mer</div></div>
+              <div class="event-info">
+                <div class="event-name">JRB</div>
+                <div class="event-loc"><span class="loc-dot loc-jrb"></span>JRB Store - Carpi</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="check yes">✔</span></td>
+          <td><span class="check no">✘</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- GIUGNO -->
+  <div class="month-block">
+    <div class="month-title">Giugno</div>
+    <table class="cal-table">
+      <thead>
+        <tr>
+          <th style="width:70%">Evento</th>
+          <th>Lega ⚔️</th>
+          <th>Qualifier 🔥</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">10</div><div class="date-dow">Mer</div></div>
+              <div class="event-info">
+                <div class="event-name">JRB</div>
+                <div class="event-loc"><span class="loc-dot loc-jrb"></span>JRB Store - Carpi</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="check yes">✔</span></td>
+          <td><span class="check no">✘</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">21</div><div class="date-dow">Dom</div></div>
+              <div class="event-info">
+                <div class="event-name">ZIZZI SOCIAL CLUB</div>
+                <div class="event-loc"><span class="loc-dot loc-zizzi"></span>Zizzi Social Club - Carpi</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="check no">✘</span></td>
+          <td><span class="check yes">✔</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">24</div><div class="date-dow">Mer</div></div>
+              <div class="event-info">
+                <div class="event-name">JRB</div>
+                <div class="event-loc"><span class="loc-dot loc-jrb"></span>JRB Store - Carpi</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="check yes">✔</span></td>
+          <td><span class="check no">✘</span></td>
+        </tr>
+        <tr class="row-special">
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">29</div><div class="date-dow">Lun</div></div>
+              <div class="event-info">
+                <div class="event-name">ARCANA</div>
+                <div class="event-loc"><span class="loc-dot loc-arcana"></span>Ass. Ludica Herberia Arcana - Rubiera</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="check yes">✔</span></td>
+          <td><span class="check yes">✔</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- LUGLIO -->
+  <div class="month-block">
+    <div class="month-title">Luglio</div>
+    <table class="cal-table">
+      <thead>
+        <tr>
+          <th style="width:70%">Evento</th>
+          <th>Lega ⚔️</th>
+          <th>Qualifier 🔥</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">6</div><div class="date-dow">Lun</div></div>
+              <div class="event-info">
+                <div class="event-name">ARCANA</div>
+                <div class="event-loc"><span class="loc-dot loc-arcana"></span>Ass. Ludica Herberia Arcana - Rubiera</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="check yes">✔</span></td>
+          <td><span class="check no">✘</span></td>
+        </tr>
+        <tr class="row-special">
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">11</div><div class="date-dow">Sab</div></div>
+              <div class="event-info">
+                <div class="event-name">JRB - ⭐ Road To National</div>
+                <div class="event-loc"><span class="loc-dot loc-jrb"></span>JRB Store - Carpi</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="check no">✘</span></td>
+          <td><span class="check no">✘</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">20</div><div class="date-dow">Lun</div></div>
+              <div class="event-info">
+                <div class="event-name">ARCANA</div>
+                <div class="event-loc"><span class="loc-dot loc-arcana"></span>Ass. Ludica Herberia Arcana - Rubiera</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="check yes">✔</span></td>
+          <td><span class="check no">✘</span></td>
+        </tr>
+        <tr class="row-special">
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">29</div><div class="date-dow">Mer</div></div>
+              <div class="event-info">
+                <div class="event-name">JRB</div>
+                <div class="event-loc"><span class="loc-dot loc-jrb"></span>JRB Store - Carpi</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="check yes">✔</span></td>
+          <td><span class="check yes">✔</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- AGOSTO -->
+  <div class="month-block">
+    <div class="month-title">Agosto</div>
+    <table class="cal-table">
+      <thead>
+        <tr>
+          <th style="width:70%">Evento</th>
+          <th>Lega ⚔️</th>
+          <th>Qualifier 🔥</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">30</div><div class="date-dow">Dom</div></div>
+              <div class="event-info">
+                <div class="event-name">ARCANA</div>
+                <div class="event-loc"><span class="loc-dot loc-arcana"></span>Ass. Ludica Herberia Arcana - Rubiera</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="check no">✘</span></td>
+          <td><span class="check yes">✔</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- SETTEMBRE -->
+  <div class="month-block">
+    <div class="month-title">Settembre</div>
+    <table class="cal-table">
+      <thead>
+        <tr>
+          <th style="width:70%">Evento</th>
+          <th>Lega ⚔️</th>
+          <th>Qualifier 🔥</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="row-extra">
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">5</div><div class="date-dow">Sab</div></div>
+              <div class="event-info">
+                <div class="event-name">🆒 Commanderfest<span class="extra-tag">Esterno</span></div>
+                <div class="event-loc"><span class="loc-dot loc-extra"></span>Bologna</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="na">–</span></td>
+          <td><span class="na">–</span></td>
+        </tr>
+        <tr class="row-special">
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">9</div><div class="date-dow">Mer</div></div>
+              <div class="event-info">
+                <div class="event-name">JRB</div>
+                <div class="event-loc"><span class="loc-dot loc-jrb"></span>JRB Store - Carpi</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="check yes">✔</span></td>
+          <td><span class="check yes">✔</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">16</div><div class="date-dow">Mer</div></div>
+              <div class="event-info">
+                <div class="event-name">JRB</div>
+                <div class="event-loc"><span class="loc-dot loc-jrb"></span>JRB Store - Carpi</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="check yes">✔</span></td>
+          <td><span class="check no">✘</span></td>
+        </tr>
+        <tr class="row-extra">
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">20</div><div class="date-dow">Dom</div></div>
+              <div class="event-info">
+                <div class="event-name">🆒 Ignifuga<span class="extra-tag">Esterno</span></div>
+                <div class="event-loc"><span class="loc-dot loc-extra"></span>Padova</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="na">–</span></td>
+          <td><span class="na">–</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">28</div><div class="date-dow">Lun</div></div>
+              <div class="event-info">
+                <div class="event-name">ARCANA</div>
+                <div class="event-loc"><span class="loc-dot loc-arcana"></span>Ass. Ludica Herberia Arcana - Rubiera</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="check yes">✔</span></td>
+          <td><span class="check no">✘</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- OTTOBRE -->
+  <div class="month-block">
+    <div class="month-title">Ottobre</div>
+    <table class="cal-table">
+      <thead>
+        <tr>
+          <th style="width:70%">Evento</th>
+          <th>Lega ⚔️</th>
+          <th>Qualifier 🔥</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">4</div><div class="date-dow">Dom</div></div>
+              <div class="event-info">
+                <div class="event-name">ARCANA</div>
+                <div class="event-loc"><span class="loc-dot loc-arcana"></span>Ass. Ludica Herberia Arcana - Rubiera</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="check no">✘</span></td>
+          <td><span class="check yes">✔</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">12</div><div class="date-dow">Lun</div></div>
+              <div class="event-info">
+                <div class="event-name">ARCANA</div>
+                <div class="event-loc"><span class="loc-dot loc-arcana"></span>Ass. Ludica Herberia Arcana - Rubiera</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="check yes">✔</span></td>
+          <td><span class="check no">✘</span></td>
+        </tr>
+        <tr class="row-special">
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">21</div><div class="date-dow">Mer</div></div>
+              <div class="event-info">
+                <div class="event-name">JRB</div>
+                <div class="event-loc"><span class="loc-dot loc-jrb"></span>JRB Store - Carpi</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="check yes">✔</span></td>
+          <td><span class="check yes">✔</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">26</div><div class="date-dow">Lun</div></div>
+              <div class="event-info">
+                <div class="event-name">ARCANA</div>
+                <div class="event-loc"><span class="loc-dot loc-arcana"></span>Ass. Ludica Herberia Arcana - Rubiera</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="check yes">✔</span></td>
+          <td><span class="check no">✘</span></td>
+        </tr>
+        <tr class="row-extra">
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">31</div><div class="date-dow">Sab</div></div>
+              <div class="event-info">
+                <div class="event-name">🆒 Relic Tolosa<span class="extra-tag">Esterno</span></div>
+                <div class="event-loc"><span class="loc-dot loc-extra"></span>Tolosa (Francia)</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="na">–</span></td>
+          <td><span class="na">–</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- NOVEMBRE -->
+  <div class="month-block">
+    <div class="month-title">Novembre</div>
+    <table class="cal-table">
+      <thead>
+        <tr>
+          <th style="width:70%">Evento</th>
+          <th>Lega ⚔️</th>
+          <th>Qualifier 🔥</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">11</div><div class="date-dow">Mer</div></div>
+              <div class="event-info">
+                <div class="event-name">JRB</div>
+                <div class="event-loc"><span class="loc-dot loc-jrb"></span>JRB Store - Carpi</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="check yes">✔</span></td>
+          <td><span class="check no">✘</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">18</div><div class="date-dow">Mer</div></div>
+              <div class="event-info">
+                <div class="event-name">JRB</div>
+                <div class="event-loc"><span class="loc-dot loc-jrb"></span>JRB Store - Carpi</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="check yes">✔</span></td>
+          <td><span class="check no">✘</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">21</div><div class="date-dow">Sab</div></div>
+              <div class="event-info">
+                <div class="event-name">JRB</div>
+                <div class="event-loc"><span class="loc-dot loc-jrb"></span>JRB Store - Carpi</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="check no">✘</span></td>
+          <td><span class="check yes">✔</span></td>
+        </tr>
+        <tr class="row-special">
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">30</div><div class="date-dow">Lun</div></div>
+              <div class="event-info">
+                <div class="event-name">ARCANA</div>
+                <div class="event-loc"><span class="loc-dot loc-arcana"></span>Ass. Ludica Herberia Arcana - Rubiera</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="check yes">✔</span></td>
+          <td><span class="check yes">✔</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- DICEMBRE -->
+  <div class="month-block">
+    <div class="month-title">Dicembre</div>
+    <table class="cal-table">
+      <thead>
+        <tr>
+          <th style="width:70%">Evento</th>
+          <th>Lega ⚔️</th>
+          <th>Qualifier 🔥</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="row-extra">
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">13</div><div class="date-dow">Dom</div></div>
+              <div class="event-info">
+                <div class="event-name">🆒 Nazionale<span class="extra-tag">Esterno</span></div>
+                <div class="event-loc"><span class="loc-dot loc-extra"></span>Bologna</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="na">–</span></td>
+          <td><span class="na">–</span></td>
+        </tr>
+        <tr class="row-special">
+          <td>
+            <div class="date-wrap">
+              <div class="date-box" style="border-color:rgba(212,168,67,0.4)"><div class="date-day" style="color:var(--gold)">TBD</div><div class="date-dow">Dicembre</div></div>
+              <div class="event-info">
+                <div class="event-name" style="color:var(--gold)">🏆 Top 8 — Grande Finale</div>
+                <div class="event-loc" style="color:var(--muted)">Data da definire</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="check yes">✔</span></td>
+          <td><span class="check yes">✔</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="date-wrap">
+              <div class="date-box"><div class="date-day">TBD</div><div class="date-dow">Dicembre</div></div>
+              <div class="event-info">
+                <div class="event-name">ZIZZI SOCIAL CLUB</div>
+                <div class="event-loc"><span class="loc-dot loc-zizzi"></span>Zizzi Social Club - Carpi · data da fissare</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="check no">✘</span></td>
+          <td><span class="check yes">✔</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footer">Lega Duel 2026 &nbsp;·&nbsp; Calendario ufficiale stagione</div>
+</div>
+
+<footer class="site-footer">
+  <div class="foot-name">Lega Duel Emilia</div>
+  <div class="foot-links">
+    <a href="index.html">Lega Autunnale 2026</a>
+    <a href="calendario.html">Calendario</a>
+    <a href="archivio/index.html">Archivio</a>
+    <a href="dove-giochiamo.html">Dove Giochiamo?</a>
+    <a href="magliette.html">Magliette</a>
+    <a href="info-contatti.html">Info e Contatti</a>
+  </div>
+</footer>
+
+<script src="assets/nav.js"></script>
+</body>
+</html>
