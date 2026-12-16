@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lega Spring 2026 (conclusa) — Lega Duel Emilia</title>
+<meta name="description" content="Classifica finale della Lega Duel Commander Spring 2026 — Lega Duel Emilia.">
+<link rel="stylesheet" href="../assets/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4A843;
+    --gold-light: #F5DFA0;
+    --silver: #A8B2BC;
+    --bronze: #C07A3A;
+    --bg: #0A0C10;
+    --bg2: #12161D;
+    --bg3: #1A1F29;
+    --border: rgba(255,255,255,0.07);
+    --text: #F0F2F5;
+    --muted: #6B7280;
+    --accent: #3B82F6;
+    --accent-dim: rgba(59,130,246,0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% -10%, rgba(59,130,246,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 110%, rgba(212,168,67,0.06) 0%, transparent 55%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .wrapper { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+
+  .hero { text-align: center; margin-bottom: 3rem; }
+  .league-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.15em;
+    color: var(--gold); text-transform: uppercase;
+    border: 1px solid rgba(212,168,67,0.3);
+    padding: 5px 14px; border-radius: 20px;
+    background: rgba(212,168,67,0.06);
+    margin-bottom: 1rem;
+  }
+  .league-tag::before { content: '⚡'; font-size: 10px; }
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(44px, 8vw, 72px);
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+  h1 span { color: var(--gold); }
+  .subtitle { font-size: 14px; color: var(--muted); font-weight: 400; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 2.5rem; }
+  .stat {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    text-align: center;
+  }
+  .stat-val { font-family: 'Bebas Neue', sans-serif; font-size: 32px; color: var(--text); letter-spacing: 0.05em; }
+  .stat-lbl { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+
+  .podio-section { margin-bottom: 2.5rem; }
+  .section-title {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 1rem; display: flex; align-items: center; gap: 10px;
+  }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .podio {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr 1fr;
+    gap: 12px;
+    align-items: end;
+  }
+  .podio-card {
+    border-radius: 16px;
+    padding: 24px 16px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+  .podio-card:hover { transform: translateY(-3px); }
+  .podio-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+  }
+  .p1 { background: linear-gradient(160deg, #1A1810 0%, #12100A 100%); border: 1px solid rgba(212,168,67,0.35); }
+  .p1::before { background: linear-gradient(90deg, var(--gold-light), var(--gold)); }
+  .p2 { background: var(--bg2); border: 1px solid rgba(168,178,188,0.25); padding-top: 20px; }
+  .p2::before { background: linear-gradient(90deg, #cdd3d8, var(--silver)); }
+  .p3 { background: var(--bg2); border: 1px solid rgba(192,122,58,0.25); padding-top: 20px; }
+  .p3::before { background: linear-gradient(90deg, #d4956b, var(--bronze)); }
+
+  .p-rank { font-family: 'Bebas Neue', sans-serif; font-size: 42px; line-height: 1; margin-bottom: 8px; }
+  .p1 .p-rank { color: var(--gold); }
+  .p2 .p-rank { color: var(--silver); font-size: 36px; }
+  .p3 .p-rank { color: var(--bronze); font-size: 36px; }
+  .p-avatar {
+    width: 52px; height: 52px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; font-size: 18px;
+    margin: 0 auto 10px;
+  }
+  .p1 .p-avatar { background: rgba(212,168,67,0.18); color: var(--gold); border: 2px solid rgba(212,168,67,0.4); font-size: 20px; }
+  .p2 .p-avatar { background: rgba(168,178,188,0.12); color: var(--silver); border: 1px solid rgba(168,178,188,0.3); }
+  .p3 .p-avatar { background: rgba(192,122,58,0.12); color: var(--bronze); border: 1px solid rgba(192,122,58,0.3); }
+  .p-name { font-size: 13px; font-weight: 600; margin-bottom: 6px; line-height: 1.3; }
+  .p1 .p-name { font-size: 14px; }
+  .p-pts { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.05em; }
+  .p1 .p-pts { font-size: 28px; color: var(--gold); }
+  .p2 .p-pts, .p3 .p-pts { font-size: 24px; color: var(--text); }
+  .p-pts-lbl { font-size: 10px; color: var(--muted); display: block; }
+
+  .tabs-wrap { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.2rem; }
+  .tab {
+    font-size: 12px; font-weight: 500;
+    padding: 6px 14px; border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent; color: var(--muted);
+    cursor: pointer; transition: all 0.15s;
+    letter-spacing: 0.03em;
+  }
+  .tab:hover { border-color: rgba(255,255,255,0.2); color: var(--text); }
+  .tab.active { background: var(--accent-dim); border-color: rgba(59,130,246,0.45); color: #93C5FD; }
+
+  .toolbar { display: flex; gap: 10px; margin-bottom: 1.2rem; align-items: center; }
+  .search-wrap { position: relative; flex: 1; }
+  .search-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); opacity: 0.4; }
+  .search-wrap input {
+    width: 100%; padding: 9px 14px 9px 36px;
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text); font-size: 13px;
+    font-family: 'DM Sans', sans-serif; outline: none;
+    transition: border-color 0.15s;
+  }
+  .search-wrap input:focus { border-color: rgba(59,130,246,0.4); }
+  .search-wrap input::placeholder { color: var(--muted); }
+  .refresh-btn {
+    display: flex; align-items: center; gap: 6px;
+    padding: 9px 16px; background: var(--bg2);
+    border: 1px solid var(--border); border-radius: 10px;
+    color: var(--muted); font-size: 12px; font-weight: 500;
+    cursor: pointer; transition: all 0.15s; white-space: nowrap;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .refresh-btn:hover { border-color: rgba(255,255,255,0.2); color: var(--text); }
+  .refresh-btn svg { transition: transform 0.4s; }
+  .refresh-btn.spinning svg { transform: rotate(360deg); }
+
+  .table-wrap {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  thead th {
+    padding: 13px 16px;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    background: var(--bg3); text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  thead th:last-child { text-align: right; }
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.12s;
+    animation: rowIn 0.3s ease both;
+  }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: rgba(255,255,255,0.03); }
+  td { padding: 12px 16px; vertical-align: middle; }
+
+  .td-rank { width: 48px; text-align: center; }
+  .rank-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 8px;
+    font-size: 12px; font-weight: 600;
+  }
+  .rk-1 { background: rgba(212,168,67,0.15); color: var(--gold); }
+  .rk-2 { background: rgba(168,178,188,0.12); color: var(--silver); }
+  .rk-3 { background: rgba(192,122,58,0.12); color: var(--bronze); }
+  .rk-n { background: var(--bg3); color: var(--muted); }
+
+  .td-player { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .avatar-sm {
+    width: 34px; height: 34px; min-width: 34px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600;
+    background: var(--bg3); color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .player-name { font-size: 14px; font-weight: 500; color: var(--text); overflow-wrap: break-word; }
+  .player-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+  .td-bar { width: 130px; }
+  .bar-track { height: 4px; background: var(--bg3); border-radius: 2px; overflow: hidden; }
+  .bar-fill { height: 4px; border-radius: 2px; transition: width 0.5s ease; }
+
+  .td-pts { text-align: right; }
+  .pts-main { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--text); letter-spacing: 0.05em; }
+  .pts-sub { font-size: 11px; color: var(--muted); margin-top: -2px; }
+  .pts-zero { color: var(--muted); font-size: 13px; }
+
+  .footer { text-align: center; margin-top: 2rem; font-size: 11px; color: var(--muted); }
+  .footer span { display: inline-block; margin: 0 6px; opacity: 0.3; }
+
+  .state-msg { text-align: center; padding: 3rem; color: var(--muted); font-size: 14px; }
+
+  @keyframes rowIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* — RESPONSIVE — */
+  @media (max-width: 600px) {
+    .wrapper { padding: 1.5rem 0.9rem 3rem; }
+    h1 { font-size: 34px; }
+    .subtitle { font-size: 12px; }
+    .stats { grid-template-columns: repeat(3,1fr); gap: 7px; }
+    .stat { padding: 10px 6px; }
+    .stat-val { font-size: 22px; }
+    .stat-lbl { font-size: 8.5px; letter-spacing: 0.03em; }
+    .podio { grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+    .podio-card { padding: 16px 8px 14px; }
+    .p-rank { font-size: 28px; margin-bottom: 5px; }
+    .p2 .p-rank, .p3 .p-rank { font-size: 24px; }
+    .p-avatar { width: 38px; height: 38px; font-size: 13px; margin-bottom: 6px; }
+    .p1 .p-avatar { font-size: 14px; }
+    .p-name { font-size: 11px; }
+    .p1 .p-name { font-size: 12px; }
+    .p-pts { font-size: 18px !important; }
+    .p1 .p-pts { font-size: 20px !important; }
+    .p-pts-lbl { font-size: 8px; }
+    .toolbar { flex-wrap: wrap; }
+    .refresh-btn { padding: 9px 12px; font-size: 0; gap: 0; }
+    .refresh-btn svg { width: 15px; height: 15px; }
+    .tabs-wrap { gap: 5px; }
+    .tab { font-size: 11px; padding: 5px 11px; }
+    .td-bar { display: none; }
+    thead th { padding: 10px 10px; font-size: 9px; }
+    td { padding: 10px 10px; }
+    .td-rank { width: 34px; }
+    .rank-num { width: 24px; height: 24px; font-size: 11px; }
+    .avatar-sm { width: 28px; height: 28px; min-width: 28px; font-size: 10.5px; }
+    .player-name { font-size: 12.5px; }
+    .player-sub { font-size: 9.5px; }
+    .pts-main { font-size: 18px; }
+    .pts-sub { font-size: 9.5px; }
+  }
+  @media (max-width: 360px) {
+    td, thead th { padding-left: 7px; padding-right: 7px; }
+    .td-player { gap: 8px; }
+    .player-name { font-size: 11.5px; }
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="../index.html">
+      <span>Lega Duel Emilia</span>
+    </a>
+    <button class="nav-toggle" aria-label="Menu">&#9776;</button>
+    <nav class="main-nav">
+      <div class="nav-item">
+        <a class="nav-link" href="../index.html">Lega Autunnale 2026</a>
+      </div>
+      <div class="nav-item">
+        <a class="nav-link" href="../calendario.html">Calendario</a>
+      </div>
+      <div class="nav-item">
+        <a class="nav-link active" href="../archivio/index.html">Archivio <span class="chev">&#9662;</span></a>
+        <div class="dropdown">
+          <div class="dd-label">Stagioni concluse</div>
+          <a href="../archivio/spring-2026.html">Lega Spring 2026</a>
+          <hr>
+          <div class="dd-label">Qualifier passati</div>
+          <a href="../archivio/qualifier-rubiera.html">Qualifier Rubiera</a>
+          <a href="../archivio/qualifier-zizzi.html">Zizzi Qualifier</a>
+          <a href="../archivio/qualifier-arcana.html">Arcana Qualifier</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a class="nav-link" href="../dove-giochiamo.html">Dove Giochiamo?</a>
+      </div>
+      <div class="nav-item">
+        <a class="nav-link" href="../magliette.html">Accessori <span class="chev">&#9662;</span></a>
+        <div class="dropdown">
+          <a href="../magliette.html">Magliette</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a class="nav-link" href="../info-contatti.html">Info e Contatti</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="wrapper">
+
+  <div class="hero">
+    <div class="league-tag">Lega Duel</div>
+    <h1>SPRING <span>2026</span></h1>
+    <p class="subtitle" id="subtitle">Caricamento in corso…</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-val" id="s-players">—</div><div class="stat-lbl">Partecipanti attivi</div></div>
+    <div class="stat"><div class="stat-val" id="s-tappe">—</div><div class="stat-lbl">Tappe giocate</div></div>
+    <div class="stat"><div class="stat-val" id="s-pts">—</div><div class="stat-lbl">Punti in palio</div></div>
+  </div>
+
+  <div class="podio-section">
+    <div class="section-title">Podio</div>
+    <div class="podio" id="podio"><div class="state-msg" style="grid-column:1/-1">Caricamento…</div></div>
+  </div>
+
+  <div class="section-title">Classifica completa</div>
+
+  <div class="toolbar">
+    <div class="search-wrap">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="search" placeholder="Cerca giocatore…" oninput="applyFilter()">
+    </div>
+    <button class="refresh-btn" id="refreshBtn" onclick="reload()">
+      <svg id="refreshIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+      Aggiorna
+    </button>
+  </div>
+
+  <div class="tabs-wrap" id="tabs"></div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="td-rank">#</th>
+          <th>Giocatore</th>
+          <th class="td-bar" style="text-align:left;padding-left:16px">Progressione</th>
+          <th>Punti</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"><tr><td colspan="4" class="state-msg">Caricamento…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="footer">
+    Aggiornato in tempo reale da Google Sheets
+    <span>·</span>
+    Lega Duel Spring 2026
+  </div>
+
+</div>
+
+<script>
+const SHEET_ID = '104xdy108eylyQ1Q7pbOr0ID3wpMxIhlfW1lj4UJGmuI';
+const SHEET_LEGA = 'Lega';
+
+let allPlayers = [];   // dati dal foglio Lega
+let tappeCols  = [];   // { idx, label } — colonne tappe nell'header di Lega
+let currentCol = 'total';
+let filterText = '';
+
+// Cache dei fogli tappa: label → Map<nome, posizione>
+const tappaCache = {};
+
+const COLORS = ['#3B82F6','#8B5CF6','#10B981','#F59E0B','#EF4444','#06B6D4','#EC4899','#84CC16','#F97316','#6366F1'];
+
+function initials(name) {
+  const p = name.split(' ').filter(Boolean);
+  return p.length >= 2 ? (p[0][0] + p[p.length-1][0]).toUpperCase() : name.slice(0,2).toUpperCase();
+}
+function colorFor(name) {
+  let h = 0; for (const c of name) h = ((h << 5) - h) + c.charCodeAt(0);
+  return COLORS[Math.abs(h) % COLORS.length];
+}
+
+async function fetchSheet(sheetName) {
+  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}&cachebust=${Date.now()}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('fetch failed: ' + sheetName);
+  return parseCSV(await res.text());
+}
+
+function parseCSV(text) {
+  return text.split('\n').filter(l => l.trim()).map(line => {
+    const cells = []; let cur = '', inQ = false;
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (c === '"') inQ = !inQ;
+      else if (c === ',' && !inQ) { cells.push(cur.trim()); cur = ''; }
+      else cur += c;
+    }
+    cells.push(cur.trim());
+    return cells;
+  });
+}
+
+// Carica il foglio di una tappa e restituisce Map<nomeNormalizzato, posizione>
+async function fetchTappaRanks(tappaLabel) {
+  if (tappaCache[tappaLabel]) return tappaCache[tappaLabel];
+  const rows = await fetchSheet(tappaLabel);
+  const map = new Map();
+  // header in rows[0], dati da rows[1]
+  rows.slice(1).forEach(r => {
+    const pos  = parseInt(r[0]) || 9999;
+    const nome = (r[1] || '').replace(/^"|"$/g, '').trim().toLowerCase();
+    if (nome) map.set(nome, pos);
+  });
+  tappaCache[tappaLabel] = map;
+  return map;
+}
+
+function processLega(rows) {
+  const header = rows[0];
+  tappeCols = [];
+  for (let i = 3; i <= 11; i++) {
+    const lbl = (header[i] || '').replace(/^"|"$/g, '').trim();
+    if (lbl) tappeCols.push({ idx: i, label: lbl });
+  }
+
+  allPlayers = rows.slice(1)
+    .filter(r => {
+      const name = (r[1] || '').replace(/^"|"$/g, '').trim();
+      if (!name) return false;
+      const totalPts = parseFloat(r[2]) || 0;
+      const hasPlayed = tappeCols.some(t => (parseFloat(r[t.idx]) || 0) > 0) || totalPts > 0;
+      return hasPlayed;
+    })
+    .map(r => {
+      const name     = r[1].replace(/^"|"$/g, '').trim();
+      const total    = parseFloat(r[2]) || 0;
+      const globalPos = parseInt(r[0]) || 9999;
+      const tappeVals = tappeCols.map(t => ({
+        label: t.label,
+        idx:   t.idx,
+        pts:   parseFloat(r[t.idx]) || 0
+      }));
+      return { name, total, globalPos, tappeVals };
+    });
+}
+
+function renderStats() {
+  const tappeGiocate = tappeCols.filter(t =>
+    allPlayers.some(p => p.tappeVals.find(tv => tv.idx === t.idx && tv.pts > 0))
+  ).length;
+  document.getElementById('s-players').textContent = allPlayers.length;
+  document.getElementById('s-tappe').textContent   = `${tappeGiocate}/${tappeCols.length}`;
+  const maxPts = allPlayers.length ? Math.max(...allPlayers.map(p => p.total)) : 0;
+  document.getElementById('s-pts').textContent     = maxPts;
+  document.getElementById('subtitle').textContent  =
+    `${tappeGiocate} tapp${tappeGiocate===1?'a':'e'} completat${tappeGiocate===1?'a':'e'} su ${tappeCols.length}`;
+}
+
+function renderTabs() {
+  document.getElementById('tabs').innerHTML =
+    `<button class="tab ${currentCol==='total'?'active':''}" onclick="setCol('total')">Totale</button>` +
+    tappeCols.map(t =>
+      `<button class="tab ${currentCol===t.idx?'active':''}" onclick="setCol(${t.idx})">${t.label}</button>`
+    ).join('');
+}
+
+function renderPodio() {
+  const sorted = [...allPlayers]
+    .sort((a, b) => b.total - a.total || a.globalPos - b.globalPos)
+    .slice(0, 3);
+  if (!sorted.length) {
+    document.getElementById('podio').innerHTML =
+      '<div class="state-msg" style="grid-column:1/-1">Nessun dato disponibile</div>';
+    return;
+  }
+  const medals = [{ cls:'p1', rank:'01' }, { cls:'p2', rank:'02' }, { cls:'p3', rank:'03' }];
+  const order  = sorted.length >= 3 ? [1,0,2] : sorted.length === 2 ? [1,0] : [0];
+  document.getElementById('podio').innerHTML = order.map(i => {
+    const p = sorted[i], m = medals[i];
+    const col = colorFor(p.name);
+    const ini = initials(p.name);
+    const parts = p.name.split(' ');
+    const firstName = parts[0], lastName = parts.slice(1).join(' ');
+    return `<div class="podio-card ${m.cls}">
+      <div class="p-rank">${m.rank}</div>
+      <div class="p-avatar" style="background:${col}22;color:${col};border-color:${col}44">${ini}</div>
+      <div class="p-name">${firstName}<br><span style="font-weight:300;font-size:12px;opacity:0.7">${lastName}</span></div>
+      <div class="p-pts">${p.total} <span class="p-pts-lbl">punti</span></div>
+    </div>`;
+  }).join('');
+}
+
+function getColPts(player) {
+  if (currentCol === 'total') return player.total;
+  const tv = player.tappeVals.find(t => t.idx === currentCol);
+  return tv ? tv.pts : 0;
+}
+
+function applyFilter() {
+  filterText = document.getElementById('search').value.toLowerCase();
+  renderTable();
+}
+
+// tappaRankMap: Map<nomeNormalizzato, posizione> per la tappa corrente (null se totale)
+let tappaRankMap = null;
+
+function renderTable() {
+  const isTotal  = currentCol === 'total';
+  const colLabel = isTotal
+    ? 'Totale'
+    : (tappeCols.find(t => t.idx === currentCol) || {}).label || '';
+
+  const sorted = [...allPlayers]
+    .filter(p => p.name.toLowerCase().includes(filterText))
+    .filter(p => isTotal || getColPts(p) > 0)
+    .sort((a, b) => {
+      const ptsDiff = getColPts(b) - getColPts(a);
+      if (ptsDiff !== 0) return ptsDiff;
+
+      if (isTotal) {
+        // tie-break: posizione colonna A del foglio Lega
+        return a.globalPos - b.globalPos;
+      } else {
+        // tie-break: posizione dal foglio della tappa specifica
+        const rankA = tappaRankMap ? (tappaRankMap.get(a.name.toLowerCase()) ?? 9999) : 9999;
+        const rankB = tappaRankMap ? (tappaRankMap.get(b.name.toLowerCase()) ?? 9999) : 9999;
+        return rankA - rankB;
+      }
+    });
+
+  const maxPts = sorted.length ? Math.max(...sorted.map(p => getColPts(p)), 1) : 1;
+
+  if (!sorted.length) {
+    document.getElementById('tbody').innerHTML =
+      `<tr><td colspan="4" class="state-msg">${isTotal ? 'Nessun giocatore trovato' : 'Tappa non ancora disputata'}</td></tr>`;
+    return;
+  }
+
+  document.getElementById('tbody').innerHTML = sorted.map((p, i) => {
+    const pts  = getColPts(p);
+    const pct  = Math.round((pts / maxPts) * 100);
+    const col  = colorFor(p.name);
+    const ini  = initials(p.name);
+    const rkClass = i===0?'rk-1':i===1?'rk-2':i===2?'rk-3':'rk-n';
+    const tappeGioc = p.tappeVals.filter(t => t.pts > 0).length;
+    const subText   = isTotal
+      ? `${tappeGioc} tapp${tappeGioc===1?'a':'e'} giocate`
+      : `${p.total} punti totali`;
+    return `<tr style="animation-delay:${Math.min(i*30,400)}ms">
+      <td class="td-rank"><span class="rank-num ${rkClass}">${i+1}</span></td>
+      <td>
+        <div class="td-player">
+          <div class="avatar-sm" style="background:${col}18;color:${col};border-color:${col}30">${ini}</div>
+          <div>
+            <div class="player-name">${p.name}</div>
+            <div class="player-sub">${subText}</div>
+          </div>
+        </div>
+      </td>
+      <td class="td-bar">
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${pct}%;background:linear-gradient(90deg,${col},${col}99)"></div>
+        </div>
+      </td>
+      <td class="td-pts" style="text-align:right">
+        ${pts > 0
+          ? `<div class="pts-main">${pts}</div><div class="pts-sub">${colLabel}</div>`
+          : `<span class="pts-zero">—</span>`
+        }
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+async function setCol(c) {
+  currentCol = c;
+  tappaRankMap = null;
+
+  if (c !== 'total') {
+    const tappa = tappeCols.find(t => t.idx === c);
+    if (tappa) {
+      // Mostra subito la tabella con i dati che abbiamo, poi ricarica con i rank corretti
+      renderTabs();
+      renderTable();
+      try {
+        tappaRankMap = await fetchTappaRanks(tappa.label);
+      } catch(e) {
+        console.warn('Impossibile caricare foglio tappa:', tappa.label, e);
+      }
+    }
+  }
+
+  renderTabs();
+  renderTable();
+}
+
+async function reload() {
+  const btn = document.getElementById('refreshBtn');
+  btn.classList.add('spinning');
+  // Svuota la cache delle tappe per forzare ricarica
+  Object.keys(tappaCache).forEach(k => delete tappaCache[k]);
+  tappaRankMap = null;
+  try {
+    const rows = await fetchSheet(SHEET_LEGA);
+    processLega(rows);
+    renderStats();
+    renderPodio();
+    renderTabs();
+    // Se eravamo su una tappa, ricarica anche quel foglio
+    if (currentCol !== 'total') {
+      const tappa = tappeCols.find(t => t.idx === currentCol);
+      if (tappa) {
+        try { tappaRankMap = await fetchTappaRanks(tappa.label); } catch(e) {}
+      }
+    }
+    renderTable();
+  } catch(e) {
+    document.getElementById('tbody').innerHTML =
+      '<tr><td colspan="4" class="state-msg" style="color:#EF4444">⚠️ Impossibile caricare i dati. Verifica che il foglio sia pubblico.</td></tr>';
+  }
+  setTimeout(() => btn.classList.remove('spinning'), 500);
+}
+
+reload();
+</script>
+
+<footer class="site-footer">
+  <div class="foot-name">Lega Duel Emilia</div>
+  <div class="foot-links">
+    <a href="../index.html">Lega Autunnale 2026</a>
+    <a href="../calendario.html">Calendario</a>
+    <a href="../archivio/index.html">Archivio</a>
+    <a href="../dove-giochiamo.html">Dove Giochiamo?</a>
+    <a href="../magliette.html">Magliette</a>
+    <a href="../info-contatti.html">Info e Contatti</a>
+  </div>
+</footer>
+
+<script src="../assets/nav.js"></script>
+</body>
+</html>
